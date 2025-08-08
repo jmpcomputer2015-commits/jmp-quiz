@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JMP Quiz</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    #reminder { font-size: 24px; color: red; }
+    #quiz, #startBtn { display: none; }
+    #result { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>JMP Computer Quiz</h1>
+  <div id="reminder"></div>
+  <div id="nameSection">
+    <input type="text" id="username" placeholder="???? ??? ???? ????" />
+    <button onclick="checkStart()">??? ???? ????</button>
+  </div>
+  <div id="quiz">
+    <form id="quizForm">
+      <p>1. Keyboard ???? ???</p>
+      <input type="radio" name="q1" value="input" /> Input Device<br />
+      <input type="radio" name="q1" value="output" /> Output Device<br /><br />
+
+      <p>2. Printer ???? ???</p>
+      <input type="radio" name="q2" value="input" /> Input Device<br />
+      <input type="radio" name="q2" value="output" /> Output Device<br /><br />
+
+      <p>3. CPU ?? ???? ??? ???? ???</p>
+      <input type="radio" name="q3" value="central" /> Central Processing Unit<br />
+      <input type="radio" name="q3" value="control" /> Control Power Unit<br /><br />
+
+      <p>4. RAM ???? ???? ???</p>
+      <input type="radio" name="q4" value="temporary" /> Temporary Memory<br />
+      <input type="radio" name="q4" value="permanent" /> Permanent Memory<br /><br />
+
+      <p>5. Mouse ???? ???</p>
+      <input type="radio" name="q5" value="input" /> Input Device<br />
+      <input type="radio" name="q5" value="output" /> Output Device<br /><br />
+
+      <button type="button" onclick="submitQuiz()">Submit</button>
+    </form>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    const targetTime = new Date();
+    targetTime.setHours(21, 0, 0, 0); // 9:00 PM today
+
+    function checkStart() {
+      const username = document.getElementById("username").value;
+      if (!username) {
+        alert("????? ??? ???? ????");
+        return;
+      }
+
+      const now = new Date();
+      if (now >= targetTime) {
+        document.getElementById("reminder").innerText = `?????? ??, ${username}! ???? ????? ???? ???? ??`;
+        document.getElementById("quiz").style.display = "block";
+        document.getElementById("nameSection").style.display = "none";
+      } else {
+        const diff = Math.floor((targetTime - now) / 1000);
+        const mins = Math.floor(diff / 60);
+        const secs = diff % 60;
+        document.getElementById("reminder").innerText = `"${username}", Quiz ??? 9:00 ??? ?????? – ????? ${mins} ???? ${secs} ????? ????????? ????...`;
+      }
+    }
+
+    function submitQuiz() {
+      const form = document.forms["quizForm"];
+      let score = 0;
+      if (form.q1.value === "input") score++;
+      if (form.q2.value === "output") score++;
+      if (form.q3.value === "central") score++;
+      if (form.q4.value === "temporary") score++;
+      if (form.q5.value === "input") score++;
+      document.getElementById("result").innerText = `???? ?????: ${score} / 5`;
+    }
+  </script>
+</body>
+</html>
